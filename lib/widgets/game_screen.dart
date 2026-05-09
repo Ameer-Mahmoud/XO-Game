@@ -1,109 +1,126 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
-import 'package:x_o/utils/images_assets.dart';
 import 'package:x_o/widgets/game_args.dart';
 import 'package:x_o/widgets/game_btn.dart';
 
 import '../utils/color_assets.dart';
 
 class GameScreen extends StatefulWidget {
-  static const routeName ="game";
+  static const routeName = "game";
+
+  const GameScreen({super.key});
 
   @override
   State<GameScreen> createState() => _GameScreenState();
 }
+
 class _GameScreenState extends State<GameScreen> {
   int player1Score = 0;
   int player2Score = 0;
   String message = "";
   bool gameEnded = false;
 
-  List <String> board =
-  [ "", "", "",
-    "", "", "",
-    "", "", ""];
+  List<String> board = ["", "", "", "", "", "", "", "", ""];
   late String selectedVector;
   late GameArgs args;
 
-    @override
-  Widget build(BuildContext context) {
-     args = ModalRoute.of(context)!.settings.arguments as GameArgs;
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    args = ModalRoute.of(context)!.settings.arguments as GameArgs;
     selectedVector = args.selectedVector;
-     if (message.isEmpty) {
-       message = "${args.player1}'s Turn";
-     }
+    if (message.isEmpty) {
+      message = "${args.player1}'s Turn";
+    }
+  }
 
+  @override
+  Widget build(BuildContext context) {
     return Container(
         decoration: const BoxDecoration(
-            gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                colors: [
-                  AppColors.lightBlue,
-                  AppColors.darkBlue,
-                ])
-        ),
+            gradient: LinearGradient(begin: Alignment.topCenter, colors: [
+          AppColors.lightBlue,
+          AppColors.darkBlue,
+        ])),
         child: Scaffold(
           backgroundColor: Colors.transparent,
-          body: SafeArea(child:
-          Padding(
-            padding: EdgeInsetsGeometry.all(16),
+          body: SafeArea(
+              child: Padding(
+            padding: const EdgeInsets.all(16),
             child: Column(
-
               children: [
                 Container(
-                  padding:const EdgeInsets.all(16),
+                  padding: const EdgeInsets.all(16),
                   width: double.infinity,
                   decoration: BoxDecoration(
                     color: AppColors.white,
                     borderRadius: BorderRadius.circular(40),
-
                   ),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceAround,
                     children: [
-                      Column(children: [
-                        Text(args.player1, style: TextStyle(
-                            fontSize: 20,
-                            fontWeight: FontWeight.w700,
-                            color: AppColors.black
-                        ),),
-                        Text(player1Score.toString(), style: TextStyle(
-                            fontSize: 20,
-                            fontWeight: FontWeight.w700,
-                            color: AppColors.darkBlue
-                        ),)
-                      ],),
-                      Text("Score",style: TextStyle(
-                        color: AppColors.darkBlue,
-                        fontSize: 30,
-                        fontWeight: FontWeight.w700
-                      ),),
-                      Column(children: [
-                        Text(args.player2, style: TextStyle(
-                            fontSize: 20,
-                            fontWeight: FontWeight.w700,
-                            color: AppColors.black
-                        ),),
-                        Text(player2Score.toString(), style: TextStyle(
-                            fontSize: 20,
-                            fontWeight: FontWeight.w700,
-                            color: AppColors.darkBlue
-                        ),)
-                      ],),
-
+                      Column(
+                        children: [
+                          Text(
+                            args.player1,
+                            style: const TextStyle(
+                                fontSize: 20,
+                                fontWeight: FontWeight.w700,
+                                color: AppColors.black),
+                          ),
+                          Text(
+                            player1Score.toString(),
+                            style: const TextStyle(
+                                fontSize: 20,
+                                fontWeight: FontWeight.w700,
+                                color: AppColors.darkBlue),
+                          )
+                        ],
+                      ),
+                      const Text(
+                        "Score",
+                        style: TextStyle(
+                            color: AppColors.darkBlue,
+                            fontSize: 30,
+                            fontWeight: FontWeight.w700),
+                      ),
+                      Column(
+                        children: [
+                          Text(
+                            args.player2,
+                            style: const TextStyle(
+                                fontSize: 20,
+                                fontWeight: FontWeight.w700,
+                                color: AppColors.black),
+                          ),
+                          Text(
+                            player2Score.toString(),
+                            style: const TextStyle(
+                                fontSize: 20,
+                                fontWeight: FontWeight.w700,
+                                color: AppColors.darkBlue),
+                          )
+                        ],
+                      ),
                     ],
                   ),
                 ),
-                const SizedBox(height: 25,),
-                Text(message, style: TextStyle(
-                  color: AppColors.white,
-                  fontWeight: FontWeight.w700,
-                  fontSize: 36,
-                ),),
-                 const SizedBox(height: 25,),
+                const SizedBox(
+                  height: 25,
+                ),
+                Text(
+                  message,
+                  style: const TextStyle(
+                    color: AppColors.white,
+                    fontWeight: FontWeight.w700,
+                    fontSize: 36,
+                  ),
+                ),
+                const SizedBox(
+                  height: 25,
+                ),
                 Expanded(
                   child: Container(
-                      padding: EdgeInsets.all(15),
+                      padding: const EdgeInsets.all(15),
                       decoration: BoxDecoration(
                         color: AppColors.white,
                         borderRadius: BorderRadius.circular(40),
@@ -113,19 +130,24 @@ class _GameScreenState extends State<GameScreen> {
                           Expanded(
                             child: Row(
                               children: [
-                                GameBtn(index: 0,
+                                GameBtn(
+                                    index: 0,
                                     title: board[0],
                                     onClick: (i) => onBoardClick(i, args)),
-                                const VerticalDivider(color: AppColors.black,
+                                const VerticalDivider(
+                                    color: AppColors.black,
                                     thickness: 2,
                                     width: 0),
-                                GameBtn(index: 1,
+                                GameBtn(
+                                    index: 1,
                                     title: board[1],
                                     onClick: (i) => onBoardClick(i, args)),
-                                const VerticalDivider(color: AppColors.black,
+                                const VerticalDivider(
+                                    color: AppColors.black,
                                     thickness: 2,
                                     width: 0),
-                                GameBtn(index: 2,
+                                GameBtn(
+                                    index: 2,
                                     title: board[2],
                                     onClick: (i) => onBoardClick(i, args)),
                               ],
@@ -136,19 +158,24 @@ class _GameScreenState extends State<GameScreen> {
                           Expanded(
                             child: Row(
                               children: [
-                                GameBtn(index: 3,
+                                GameBtn(
+                                    index: 3,
                                     title: board[3],
                                     onClick: (i) => onBoardClick(i, args)),
-                                const VerticalDivider(color: AppColors.black,
+                                const VerticalDivider(
+                                    color: AppColors.black,
                                     thickness: 2,
                                     width: 0),
-                                GameBtn(index: 4,
+                                GameBtn(
+                                    index: 4,
                                     title: board[4],
                                     onClick: (i) => onBoardClick(i, args)),
-                                const VerticalDivider(color: AppColors.black,
+                                const VerticalDivider(
+                                    color: AppColors.black,
                                     thickness: 2,
                                     width: 0),
-                                GameBtn(index: 5,
+                                GameBtn(
+                                    index: 5,
                                     title: board[5],
                                     onClick: (i) => onBoardClick(i, args)),
                               ],
@@ -159,33 +186,35 @@ class _GameScreenState extends State<GameScreen> {
                           Expanded(
                             child: Row(
                               children: [
-                                GameBtn(index: 6,
+                                GameBtn(
+                                    index: 6,
                                     title: board[6],
                                     onClick: (i) => onBoardClick(i, args)),
-                                const VerticalDivider(color: AppColors.black,
+                                const VerticalDivider(
+                                    color: AppColors.black,
                                     thickness: 2,
                                     width: 0),
-                                GameBtn(index: 7,
+                                GameBtn(
+                                    index: 7,
                                     title: board[7],
                                     onClick: (i) => onBoardClick(i, args)),
-                                const VerticalDivider(color: AppColors.black,
+                                const VerticalDivider(
+                                    color: AppColors.black,
                                     thickness: 2,
                                     width: 0),
-                                GameBtn(index: 8,
+                                GameBtn(
+                                    index: 8,
                                     title: board[8],
                                     onClick: (i) => onBoardClick(i, args)),
                               ],
                             ),
                           ),
                         ],
-                      )
-
-                  ),
+                      )),
                 )
               ],
             ),
           )),
-
         ));
   }
 
@@ -196,7 +225,6 @@ class _GameScreenState extends State<GameScreen> {
     if (board[index].isNotEmpty || gameOver) return;
 
     setState(() {
-
       if (counter.isOdd) {
         board[index] = selectedVector;
         message = "${args.player2}'s Turn";
@@ -217,13 +245,13 @@ class _GameScreenState extends State<GameScreen> {
           message = "${args.player2} Wins ";
         }
 
-        Future.delayed(Duration(seconds: 3), () {
+        Future.delayed(const Duration(seconds: 3), () {
           resetBoard();
         });
       } else if (counter > 9) {
         gameOver = true;
         message = "It's a Draw ";
-        Future.delayed(Duration(seconds: 3), () {
+        Future.delayed(const Duration(seconds: 3), () {
           resetBoard();
         });
       }
@@ -261,5 +289,4 @@ class _GameScreenState extends State<GameScreen> {
       message = "${args.player1}'s Turn";
     });
   }
-
 }
