@@ -1,0 +1,54 @@
+# https://dart.dev/guides/libraries/private-files
+# Created by https://www.toptal.com/developers/gitignore/api/flutter,dart
+
+### Dart ###
+# Don't commit the .dart_tool directory.
+.dart_tool/
+
+# Package-specific files.
+.packages
+.pub-cache/
+.pub/
+
+### Flutter ###
+# Don't commit the build directory.
+build/
+
+# Symbolication files.
+*.js.map
+*.js.deps
+
+# Android-specific.
+android/app/src/main/res/values/strings.xml
+android/key.properties
+android/local.properties
+
+# iOS-specific.
+ios/Flutter/Generated.xcconfig
+ios/Flutter/flutter_export_environment.sh
+ios/Runner/GeneratedPluginRegistrant.h
+ios/Runner/GeneratedPluginRegistrant.m
+
+# Windows-specific.
+windows/flutter/generated_plugin_registrant.cc
+windows/flutter/generated_plugin_registrant.h
+windows/flutter/generated_plugins.cmake
+
+# Linux-specific.
+linux/flutter/generated_plugin_registrant.cc
+linux/flutter/generated_plugin_registrant.h
+linux/flutter/generated_plugins.cmake
+
+# macOS-specific.
+macos/Flutter/GeneratedPluginRegistrant.swift
+macos/Flutter/ephemeral/
+
+# Web-specific.
+web/flutter_service_worker.js
+
+# Plugin-specific.
+.flutter-plugins
+.flutter-plugins-dependencies
+
+# Other.
+.metadata
